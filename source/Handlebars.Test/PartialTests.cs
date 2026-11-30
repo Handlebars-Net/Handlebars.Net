@@ -1042,6 +1042,18 @@ namespace HandlebarsDotNet.Test
             Assert.Equal("<div>\n    [&lt;b&gt;&amp;]</div>", result);
         }
 
+        // Matches handlebars.js: the partial renders (and escapes) first, then every line is indented.
+        [Fact]
+        public void MultiLineIndentedPartialEscapesEveryLine()
+        {
+            var handlebars = Handlebars.Create();
+            handlebars.RegisterTemplate("p", "[{{v}}]\n({{v}})");
+
+            var result = handlebars.Compile("<div>\n    {{> p}}\n</div>")(new { v = "<b>&" });
+
+            Assert.Equal("<div>\n    [&lt;b&gt;&amp;]\n    (&lt;b&gt;&amp;)</div>", result);
+        }
+
         [Fact]
         public void IndentedPartialHonorsNoEscape()
         {
