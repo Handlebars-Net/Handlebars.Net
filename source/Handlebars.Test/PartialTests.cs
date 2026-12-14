@@ -661,6 +661,48 @@ namespace HandlebarsDotNet.Test
         }
 
         [Fact]
+        public void BlockPartialWithForwardedSpecialNamedPartialThreeLevelsDeep()
+        {
+            // Each block body forwards {{> @partial-block}}: it has to resolve to the block that was
+            // in scope where the body was written (one level up), not to the body itself.
+            var handlebars = Handlebars.Create();
+            handlebars.RegisterTemplate("level1", "1[{{#> level2}}{{> @partial-block}}{{/level2}}]1");
+            handlebars.RegisterTemplate("level2", "2[{{#> level3}}{{> @partial-block}}{{/level3}}]2");
+            handlebars.RegisterTemplate("level3", "3[{{> @partial-block}}]3");
+
+            var template = handlebars.Compile("{{#> level1}}content{{/level1}}");
+
+            Assert.Equal("1[2[3[content]3]2]1", template(new { }));
+        }
+
+        [Fact]
+        public void BlockPartialWithForwardedSpecialNamedPartialFourLevelsDeep()
+        {
+            var handlebars = Handlebars.Create();
+            handlebars.RegisterTemplate("level1", "1[{{#> level2}}{{> @partial-block}}{{/level2}}]1");
+            handlebars.RegisterTemplate("level2", "2[{{#> level3}}{{> @partial-block}}{{/level3}}]2");
+            handlebars.RegisterTemplate("level3", "3[{{#> level4}}{{> @partial-block}}{{/level4}}]3");
+            handlebars.RegisterTemplate("level4", "4[{{> @partial-block}}]4");
+
+            var template = handlebars.Compile("{{#> level1}}content{{/level1}}");
+
+            Assert.Equal("1[2[3[4[content]4]3]2]1", template(new { }));
+        }
+
+        [Fact]
+        public void BlockPartialWithForwardedSpecialNamedPartialInBlockForm()
+        {
+            // Same forwarding chain, but the intermediate body uses the block form {{#> @partial-block}}.
+            var handlebars = Handlebars.Create();
+            handlebars.RegisterTemplate("level1", "1[{{#> level2}}{{#> @partial-block}}{{/@partial-block}}{{/level2}}]1");
+            handlebars.RegisterTemplate("level2", "2[{{> @partial-block}}]2");
+
+            var template = handlebars.Compile("{{#> level1}}content{{/level1}}");
+
+            Assert.Equal("1[2[content]2]1", template(new { }));
+        }
+
+        [Fact]
         public void RecursionUnboundedBlockPartialWithSpecialNamedPartial()
         {
             string source = "{{#>myPartial}}{{>myPartial}}{{/myPartial}}";
