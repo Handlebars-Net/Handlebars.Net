@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797449253930,
+  "lastUpdate": 1798048824308,
   "repoUrl": "https://github.com/Handlebars-Net/Handlebars.Net",
   "entries": {
     "Benchmark.Net Benchmark": [
@@ -23826,6 +23826,222 @@ window.BENCHMARK_DATA = {
             "value": 87.57714115778604,
             "unit": "ns",
             "range": "± 1.0301018588846818"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rex@rexmorgan.net",
+            "name": "Rex Morgan",
+            "username": "rexm"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0981f716d8d5285f398e5af72c8c610f934984c7",
+          "message": "Merge pull request #710 from brettcnreedm/fix/fix-stack-overflow-when-nested-partials-fo",
+          "timestamp": "2026-12-23T12:49:47-05:00",
+          "tree_id": "de8d36376692b847e7ee87cfa5a04bfe0331644a",
+          "url": "https://github.com/Handlebars-Net/Handlebars.Net/commit/0981f716d8d5285f398e5af72c8c610f934984c7"
+        },
+        "date": 1798048823421,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "HandlebarsNet.Benchmark.Compilation.Template",
+            "value": 4178714.1266741073,
+            "unit": "ns",
+            "range": "± 64032.53254668466"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.CallHelperWithoutParameters",
+            "value": 67.46246722340584,
+            "unit": "ns",
+            "range": "± 0.12956815583027687"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.EndToEnd.Default(N: 5, DataType: \"dictionary\")",
+            "value": 32752.106694539387,
+            "unit": "ns",
+            "range": "± 189.9790295431326"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.EndToEnd.Default(N: 5, DataType: \"object\")",
+            "value": 33102.09031895229,
+            "unit": "ns",
+            "range": "± 1205.5024081018144"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderNested.Render(RowsPerSection: 5, DataType: \"dictionary\")",
+            "value": 4530.027266366141,
+            "unit": "ns",
+            "range": "± 20.529887067490098"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderNested.Render(RowsPerSection: 5, DataType: \"object\")",
+            "value": 4511.0590074979345,
+            "unit": "ns",
+            "range": "± 6.688458937952441"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderNested.Render(RowsPerSection: 20, DataType: \"dictionary\")",
+            "value": 14282.438837687174,
+            "unit": "ns",
+            "range": "± 493.05864185577116"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderNested.Render(RowsPerSection: 20, DataType: \"object\")",
+            "value": 13484.210302734375,
+            "unit": "ns",
+            "range": "± 402.2007730869517"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderList.Render(N: 10, DataType: \"dictionary\")",
+            "value": 1700.8814117725078,
+            "unit": "ns",
+            "range": "± 41.237120279448064"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderList.Render(N: 10, DataType: \"object\")",
+            "value": 1657.2330605643135,
+            "unit": "ns",
+            "range": "± 26.838872362931223"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderList.Render(N: 100, DataType: \"dictionary\")",
+            "value": 16405.4625784067,
+            "unit": "ns",
+            "range": "± 258.24549840672995"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderList.Render(N: 100, DataType: \"object\")",
+            "value": 14636.383305867514,
+            "unit": "ns",
+            "range": "± 59.605801826180596"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderList.Render(N: 1000, DataType: \"dictionary\")",
+            "value": 160894.6926472982,
+            "unit": "ns",
+            "range": "± 711.1009163502346"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderList.Render(N: 1000, DataType: \"object\")",
+            "value": 145075.61748798078,
+            "unit": "ns",
+            "range": "± 476.13056194775066"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.CompileMany.Compile(N: 10)",
+            "value": 16833845.5,
+            "unit": "ns",
+            "range": "± 1326214.1921929505"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.CompileMany.Compile(N: 100)",
+            "value": 176534455.1,
+            "unit": "ns",
+            "range": "± 20215091.194733158"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.LargeArray.Default(N: 20000)",
+            "value": 663603.0173527644,
+            "unit": "ns",
+            "range": "± 15262.100965928978"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.LargeArray.Default(N: 40000)",
+            "value": 1336585.612530048,
+            "unit": "ns",
+            "range": "± 24099.097376045367"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.LargeArray.Default(N: 80000)",
+            "value": 2677915.2845552885,
+            "unit": "ns",
+            "range": "± 17640.292100024257"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderToString.Render(Content: \"clean\")",
+            "value": 10378.530539376396,
+            "unit": "ns",
+            "range": "± 49.59366846880795"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderToString.Render(Content: \"html\")",
+            "value": 15018.731134267953,
+            "unit": "ns",
+            "range": "± 199.35809904837603"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderSimple.Render(DataType: \"dictionary\")",
+            "value": 500.8997988382975,
+            "unit": "ns",
+            "range": "± 17.735516097044258"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderSimple.Render(DataType: \"expando\")",
+            "value": 442.2383919443403,
+            "unit": "ns",
+            "range": "± 10.336129890533034"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.RenderSimple.Render(DataType: \"object\")",
+            "value": 530.2098736445109,
+            "unit": "ns",
+            "range": "± 34.06028543082706"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.CallHelperWithOneParameter",
+            "value": 66.08326448996861,
+            "unit": "ns",
+            "range": "± 0.5379321717732324"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.CallHelperWithTwoParameter",
+            "value": 67.49555679162343,
+            "unit": "ns",
+            "range": "± 1.2339085725938126"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.LateCallHelperWithoutParameters",
+            "value": 68.76125657558441,
+            "unit": "ns",
+            "range": "± 3.940655594210125"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.LateCallHelperWithOneParameter",
+            "value": 78.55720178439067,
+            "unit": "ns",
+            "range": "± 0.2868281762355756"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.LateCallHelperWithTwoParameter",
+            "value": 68.2506614969327,
+            "unit": "ns",
+            "range": "± 0.903363589996868"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.CallBlockHelperWithoutParameters",
+            "value": 74.66733521223068,
+            "unit": "ns",
+            "range": "± 4.308658163003341"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.CallBlockHelperWithOneParameter",
+            "value": 70.78309381008148,
+            "unit": "ns",
+            "range": "± 1.9061401814293824"
+          },
+          {
+            "name": "HandlebarsNet.Benchmark.Execution.CallBlockHelperWithTwoParameter",
+            "value": 72.31236459811528,
+            "unit": "ns",
+            "range": "± 0.2693408174293702"
           }
         ]
       }
