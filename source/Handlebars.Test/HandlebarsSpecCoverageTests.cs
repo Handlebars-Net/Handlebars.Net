@@ -664,7 +664,7 @@ namespace HandlebarsDotNet.Test
         [Theory, ClassData(typeof(HandlebarsEnvGenerator))]
         public void Subexpression_ResultPassedToOuterHelper(IHandlebars hbs)
         {
-            hbs.RegisterHelper("upper", (context, args) => args[0]?.ToString()?.ToUpper());
+            hbs.RegisterHelper("upper", (context, args) => args[0]?.ToString()?.ToUpperInvariant());
             hbs.RegisterHelper("wrap", (context, args) => $"[{args[0]}]");
             var template = hbs.Compile("{{wrap (upper name)}}");
             Assert.Equal("[ALICE]", template(new { name = "Alice" }));
