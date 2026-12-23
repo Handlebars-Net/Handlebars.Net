@@ -45,7 +45,13 @@ namespace HandlebarsDotNet.Compiler
                         ? Arg<object?>(FunctionBuilder.Reduce(pex.Argument, CompilationContext, out _))
                         : bindingContext.Property(o => o.Value);
 
-                    var partialTemplate = Arg(partialBlockTemplate);
+                    // The block body is bound to the partial block that is in scope right here, so that
+                    // {{> @partial-block}} inside the body keeps resolving to it no matter which context
+                    // the body ends up being rendered on.
+                    var partialTemplate = partialBlockTemplate != null
+                        ? Call(() => BindPartialBlock(Arg(partialBlockTemplate), bindingContext.Property(o => o.PartialBlockTemplate)))
+                        : Null<TemplateDelegate>();
+
                     bindingContext = bindingContext.Call(o => o.CreateChildContext(value, partialTemplate));
                 }
 
@@ -79,7 +85,13 @@ namespace HandlebarsDotNet.Compiler
                         ? Arg<object?>(FunctionBuilder.Reduce(pex.Argument, CompilationContext, out _))
                         : bindingContext.Property(o => o.Value);
 
-                    var partialTemplate = Arg(partialBlockTemplate);
+                    // The block body is bound to the partial block that is in scope right here, so that
+                    // {{> @partial-block}} inside the body keeps resolving to it no matter which context
+                    // the body ends up being rendered on.
+                    var partialTemplate = partialBlockTemplate != null
+                        ? Call(() => BindPartialBlock(Arg(partialBlockTemplate), bindingContext.Property(o => o.PartialBlockTemplate)))
+                        : Null<TemplateDelegate>();
+
                     bindingContext = bindingContext.Call(o => o.CreateChildContext(value, partialTemplate));
                 }
 
@@ -92,6 +104,34 @@ namespace HandlebarsDotNet.Compiler
                     InvokePartialWithFallback(partialName, bindingContext, writer, (ICompiledHandlebarsConfiguration) configuration, isBlock, indent)
                 );
             }
+        }
+
+        /// <summary>
+        /// Pairs a block body with the partial block that was in scope where the body was written.
+        /// </summary>
+        /// <remarks>
+        /// The returned delegate is what gets stored in <see cref="BindingContext.PartialBlockTemplate"/>.
+        /// While the body renders, the context's partial block is swapped for <paramref name="outer"/>,
+        /// so <c>{{&gt; @partial-block}}</c> inside the body refers to the enclosing block instead of the
+        /// body itself. Deriving the enclosing block from the context's parent instead is not enough:
+        /// a body may be forwarded through several partials and then be rendered on a context whose
+        /// parent chain no longer leads back to where the body was written.
+        /// </remarks>
+        private static TemplateDelegate BindPartialBlock(TemplateDelegate body, TemplateDelegate? outer)
+        {
+            return (writer, context) =>
+            {
+                var current = context.PartialBlockTemplate;
+                context.PartialBlockTemplate = outer;
+                try
+                {
+                    body(writer, context);
+                }
+                finally
+                {
+                    context.PartialBlockTemplate = current;
+                }
+            };
         }
 
         private static void InvokePartialWithFallback(
@@ -190,25 +230,20 @@ namespace HandlebarsDotNet.Compiler
                     return false;
                 }
 
-                try
+                // The delegate itself swaps in the partial block that was in scope where the body was
+                // written and restores the current one afterwards.
+                if (!string.IsNullOrEmpty(indent))
                 {
-                    context.PartialBlockTemplate = context.ParentContext!.PartialBlockTemplate;
-                    if (!string.IsNullOrEmpty(indent))
-                    {
-                        using var innerWriter = ReusableStringWriter.Get(writer.UnderlyingWriter.FormatProvider);
-                        using var textWriter = new EncodedTextWriter(innerWriter, configuration.TextEncoder, FormatterProvider.Current, true);
-                        partialBlockTemplate(textWriter, context);
-                        WriteWithIndent(writer, innerWriter.ToString(), indent);
-                    }
-                    else
-                    {
-                        partialBlockTemplate(writer, context);
-                    }
+                    using var innerWriter = ReusableStringWriter.Get(writer.UnderlyingWriter.FormatProvider);
+                    using var textWriter = new EncodedTextWriter(innerWriter, configuration.TextEncoder, FormatterProvider.Current, true);
+                    partialBlockTemplate(textWriter, context);
+                    WriteWithIndent(writer, innerWriter.ToString(), indent);
                 }
-                finally
+                else
                 {
-                    context.PartialBlockTemplate = partialBlockTemplate;
+                    partialBlockTemplate(writer, context);
                 }
+
                 return true;
             }
 
